@@ -2,11 +2,38 @@
 
 [ext_resource type="Texture2D" uid="uid://prsaxn3k4tlx" path="res://assets_knight/Colour1/Outline/120x80_PNGSheets/_Idle.png" id="1_n4lil"]
 [ext_resource type="Script" uid="uid://deisheph8qmr3" path="res://Mis Assets/Escenas/player.gd" id="1_p3qph"]
+[ext_resource type="Texture2D" uid="uid://vv7aj5aa5vqm" path="res://assets_knight/Colour2/Outline/120x80_PNGSheets/_Attack.png" id="2_ix47d"]
 [ext_resource type="Texture2D" uid="uid://bd73t6yudlrw3" path="res://assets_knight/Colour1/Outline/120x80_PNGSheets/_Jump.png" id="2_p3qph"]
+[ext_resource type="Texture2D" uid="uid://dwia8ldjlgnma" path="res://assets_knight/Colour2/Outline/120x80_PNGSheets/_Dash.png" id="3_0js2x"]
 [ext_resource type="Texture2D" uid="uid://xhc51jeqwctc" path="res://assets_knight/Colour1/Outline/120x80_PNGSheets/_JumpFallInbetween.png" id="3_ix47d"]
 [ext_resource type="Texture2D" uid="uid://cfrbn1nmap26b" path="res://assets_knight/Colour1/Outline/120x80_PNGSheets/_Run.png" id="4_0js2x"]
+[ext_resource type="Texture2D" uid="uid://h6dg60i5uf5l" path="res://assets_knight/Colour2/Outline/120x80_PNGSheets/_DeathNoMovement.png" id="8_05nqu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_05nqu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uym5r"]
+atlas = ExtResource("2_ix47d")
+region = Rect2(0, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhobu"]
+atlas = ExtResource("2_ix47d")
+region = Rect2(120, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkic2"]
+atlas = ExtResource("2_ix47d")
+region = Rect2(240, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61181"]
+atlas = ExtResource("2_ix47d")
+region = Rect2(360, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yoi1n"]
+atlas = ExtResource("3_0js2x")
+region = Rect2(120, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcoem"]
+atlas = ExtResource("3_0js2x")
+region = Rect2(0, 0, 120, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ysksg"]
 atlas = ExtResource("1_n4lil")
@@ -108,8 +135,44 @@ region = Rect2(960, 0, 120, 80)
 atlas = ExtResource("4_0js2x")
 region = Rect2(1080, 0, 120, 80)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nl8m"]
+atlas = ExtResource("8_05nqu")
+region = Rect2(0, 0, 133, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hj1o"]
+atlas = ExtResource("8_05nqu")
+region = Rect2(133, 0, 133, 80)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_yoi1n"]
 animations = [{
+"frames": [{
+"duration": 1.7,
+"texture": SubResource("AtlasTexture_uym5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhobu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xkic2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61181")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yoi1n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcoem")
+}],
+"loop": true,
+"name": &"dash",
+"speed": 8.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ysksg")
@@ -204,6 +267,17 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 14.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_6nl8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hj1o")
+}],
+"loop": true,
+"name": &"stop_dash",
+"speed": 14.0
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1045953160]
@@ -216,7 +290,7 @@ shape = SubResource("CapsuleShape2D_05nqu")
 texture_filter = 1
 position = Vector2(4, -20)
 sprite_frames = SubResource("SpriteFrames_yoi1n")
-animation = &"idle"
+animation = &"stop_dash"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=801317046]
-zoom = Vector2(6, 6)
+zoom = Vector2(2, 2)
